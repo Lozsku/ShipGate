@@ -15,7 +15,7 @@ import re
 
 from .analyze import profile_as_text
 from .config import PROMPTS
-from .llm import AnthropicClient, extract_json
+from .llm import LLMError, extract_json, make_client
 from .util import log, read_json, run, write_json
 
 
@@ -37,7 +37,10 @@ def get_candidates(cfg: dict, profile: dict) -> list[dict]:
         log(f"replay: loading candidates from {store.relative_to(paths.root)}")
         return read_json(store)["candidates"]
 
-    client = AnthropicClient()
+    try:
+        client = make_client(cfg["generation"]["llm"])
+    except LLMError as e:
+        raise SystemExit(str(e)) from e
     system = _render("system.md", REPO=cfg["repo"]["name"])
     prompt = _render(
         "propose.md",

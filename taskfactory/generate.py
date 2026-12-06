@@ -17,7 +17,7 @@ import shutil
 from pathlib import Path
 
 from .config import PROMPTS
-from .llm import AnthropicClient, LLMError, extract_tagged
+from .llm import LLMError, extract_tagged, make_client
 from .util import log, write_json
 from .validate import validate_candidate
 
@@ -59,7 +59,7 @@ def generate_replay(cfg: dict, feature: dict, baseline: dict) -> dict:
     paths = cfg["_paths"]
     src = paths.cache / "generations" / feature["slug"]
     if not src.exists():
-        raise SystemExit(f"no recorded generation for {feature['slug']} in {src}; run with llm='anthropic'")
+        raise SystemExit(f"no recorded generation for {feature['slug']} in {src}; run with a live llm ('anthropic' or 'gemini')")
     cand_dir = paths.candidate_dir(feature["slug"])
     if cand_dir.exists():
         shutil.rmtree(cand_dir)
@@ -69,7 +69,7 @@ def generate_replay(cfg: dict, feature: dict, baseline: dict) -> dict:
     return validate_candidate(cfg, cand_dir, baseline)
 
 
-def generate_live(cfg: dict, feature: dict, baseline: dict, client: AnthropicClient) -> dict:
+def generate_live(cfg: dict, feature: dict, baseline: dict, client) -> dict:
     paths = cfg["_paths"]
     repo = paths.repo
     prefix = cfg["repo"]["name"].split("/")[-1]
@@ -118,7 +118,7 @@ def generate_all(cfg: dict, features: list[dict], baseline: dict) -> list[dict]:
     client = None
     if cfg["generation"]["llm"] != "replay":
         try:
-            client = AnthropicClient()
+            client = make_client(cfg["generation"]["llm"])
         except LLMError as e:
             raise SystemExit(str(e)) from e
     for feature in features:

@@ -85,5 +85,5 @@ hide its regression also gets zero."
 ## 4:40 Close (20 s)
 
 Say: "Everything you saw is reproducible with one command and no API key.
-With a key, `--llm anthropic` generates new tasks through the same
+With a key, `--llm anthropic` or `--llm gemini` generates new tasks through the same
 validator. Details are in docs/TECHNICAL.md and docs/VALIDATION.md."

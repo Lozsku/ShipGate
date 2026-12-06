@@ -25,7 +25,9 @@ test_command = "python -m pytest -p no:cacheprovider -q"
 num_tasks = 5
 # "replay" uses the recorded generations in cache/ (no API key needed).
 # "anthropic" calls the Anthropic Messages API (needs ANTHROPIC_API_KEY and
-# TASKFACTORY_MODEL) and records every accepted generation into cache/.
+# TASKFACTORY_MODEL); "gemini" calls the Google Gemini API (needs
+# GEMINI_API_KEY and TASKFACTORY_MODEL). Both record every accepted
+# generation into cache/.
 llm = "replay"
 max_repair_attempts = 3
 # Candidates proposed before the diversity and novelty filters pick num_tasks.

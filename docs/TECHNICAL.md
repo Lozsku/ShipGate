@@ -176,9 +176,12 @@ existing suite keeps passing. The tasks are fair, but they are not trivial.
   list, instructions, reference patches and tests). These were iterated
   against this pipeline's validator until they passed. The failures and fixes
   from that loop are listed in VALIDATION.md.
-- **Live mode** calls the Anthropic Messages API with the model id given in
-  `TASKFACTORY_MODEL`. It uses the same prompts and the same validator, and
-  records accepted output into `cache/`.
+- **Live mode** calls either the Anthropic Messages API (`--llm anthropic`)
+  or the Google Gemini API (`--llm gemini`, `generateContent`), with the model
+  id given in `TASKFACTORY_MODEL`. Both backends live in `taskfactory/llm.py`
+  behind one `complete(system, prompt)` call, use the same prompts and the
+  same validator, and record accepted output into `cache/`. Adding another
+  provider means adding one small client class there.
 - **Harbor 0.25.0** for packaging conventions, `lint`, and the nop/oracle runs.
 - **Docker**, **git**, **pytest 8.4.1**, Python standard library (`ast`,
   `tomllib`, `json`, `urllib`). The pipeline has no other Python dependencies.
@@ -197,9 +200,11 @@ existing suite keeps passing. The tasks are fair, but they are not trivial.
 
 ## 9. Assumptions and limitations
 
-- **Live mode was not run end to end in our sandbox**, which had no API key.
-  The submitted tasks come from replay mode. The live code path uses the same
-  validator, and `tests/` covers the parts that do not need the network.
+- **Live mode was not run end to end in our sandbox**, which had no API keys
+  for either provider. The submitted tasks come from replay mode. The live code
+  path uses the same validator, and `tests/test_llm.py` runs both clients
+  against a local fake server (request URL, headers, body, response parsing,
+  error handling), but not against the real Anthropic or Gemini services.
 - Replay mode validates the recorded artifacts from scratch every time, so
   "replay" never means "trust the cache".
 - The pipeline is Python-first. Language-specific pieces are isolated (test

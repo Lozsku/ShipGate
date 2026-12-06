@@ -46,7 +46,8 @@ tests, so tampering cannot raise the reward.
 ## Models and tools
 
 Claude (Anthropic) through Claude Code, for pipeline development and for the
-recorded generations in `cache/`. Live mode calls the Anthropic Messages API.
+recorded generations in `cache/`. Live mode calls the Anthropic Messages API
+or the Google Gemini API, chosen with `--llm anthropic` or `--llm gemini`.
 Harbor 0.25.0, Docker, git, pytest 8.4.1, Python standard library.
 
 ## Links to fill in

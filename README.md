@@ -128,17 +128,41 @@ deleting or deselecting tests.
 
 ## Live generation
 
+The factory can call either Claude (Anthropic) or Gemini (Google). Both go
+through the same prompts and the same validator: the model only proposes, and
+execution in Docker decides what ships, whichever model wrote it.
+
+With Claude:
+
 ```bash
 export ANTHROPIC_API_KEY=...
 ```
 
 ```bash
-export TASKFACTORY_MODEL=<model id>
+export TASKFACTORY_MODEL=<Claude model id>
 ```
 
 ```bash
 python -m taskfactory run --llm anthropic
 ```
+
+With Gemini (`GOOGLE_API_KEY` also works):
+
+```bash
+export GEMINI_API_KEY=...
+```
+
+```bash
+export TASKFACTORY_MODEL=<Gemini model id>
+```
+
+```bash
+python -m taskfactory run --llm gemini
+```
+
+You can also set `llm = "anthropic"` or `llm = "gemini"` in `factory.toml`
+instead of passing `--llm`. `ANTHROPIC_BASE_URL` and `GEMINI_BASE_URL` point
+the clients at a proxy or gateway if you need one.
 
 Accepted generations are written back to `cache/`, so a live run can be
 replayed later. Change `[repo]` in `factory.toml` to point the factory at

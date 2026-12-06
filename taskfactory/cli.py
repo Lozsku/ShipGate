@@ -46,7 +46,7 @@ def main(argv: list[str] | None = None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("stage", choices=["run", "prepare", "generate", "package", "harbor", "report"])
     ap.add_argument("--config", default=None, help="path to factory.toml")
-    ap.add_argument("--llm", choices=["replay", "anthropic"], help="override generation.llm")
+    ap.add_argument("--llm", choices=["replay", "anthropic", "gemini"], help="override generation.llm")
     ap.add_argument("--rebuild", action="store_true", help="rebuild the base image")
     ap.add_argument("--skip-harbor", action="store_true", help="run: skip the harbor stage")
     args = ap.parse_args(argv)
