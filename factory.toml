@@ -1,0 +1,51 @@
+# Task factory configuration. Every stage reads this file.
+
+[repo]
+name = "pallets/click"
+url = "https://github.com/pallets/click.git"
+# Release tag the tasks start from, and the full commit it points to.
+# `prepare` refuses to continue if the tag no longer resolves to this hash.
+base_ref = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+# Ref used by the novelty check: generated features must not exist here.
+upstream_ref = "main"
+license = "BSD-3-Clause"
+language = "python"
+source_dir = "src/click"
+test_dir = "tests"
+
+[environment]
+base_image = "python:3.12-slim"
+system_packages = ["git", "ca-certificates", "less"]
+install_command = "pip install --no-cache-dir -e . pytest==8.4.1"
+# Command that runs the whole suite inside /app. Extra pytest flags are appended.
+test_command = "python -m pytest -p no:cacheprovider -q"
+
+[generation]
+num_tasks = 5
+# "replay" uses the recorded generations in cache/ (no API key needed).
+# "anthropic" calls the Anthropic Messages API (needs ANTHROPIC_API_KEY and
+# TASKFACTORY_MODEL) and records every accepted generation into cache/.
+llm = "replay"
+max_repair_attempts = 3
+# Candidates proposed before the diversity and novelty filters pick num_tasks.
+num_candidates = 8
+
+[validation]
+# Re-run the feature tests on the reference solution this many times to catch flakiness.
+flaky_reruns = 3
+# Minimum share of mutants of the reference solution that the feature tests must kill.
+min_mutation_score = 0.70
+max_mutants_per_task = 80
+# Highest allowed Jaccard similarity between two tasks' touched code regions.
+max_region_overlap = 0.5
+
+[task]
+org = "shipgate"
+author_name = "Harsha Vardhan Somisetty (team ShipGate)"
+author_email = ""
+agent_timeout_sec = 1800
+verifier_timeout_sec = 900
+build_timeout_sec = 900
+cpus = 2
+memory_mb = 4096

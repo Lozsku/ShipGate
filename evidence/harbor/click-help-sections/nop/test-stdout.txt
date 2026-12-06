@@ -1,0 +1,29 @@
+FAILED tests/test_feature_help_sections.py::test_group_sections_come_before_commands
+FAILED tests/test_feature_help_sections.py::test_arguments_are_not_affected
+FAILED tests/test_feature_help_sections.py::test_options_still_parse_normally
+13 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.58s
+pytest exit code: 1
+{
+  "reward": 0.0,
+  "f2p_total": 13,
+  "f2p_passed": 0,
+  "p2p_total": 2434,
+  "p2p_failed": 0,
+  "p2p_failed_examples": [],
+  "f2p_failed_examples": [
+    "tests/test_feature_help_sections.py::test_arguments_are_not_affected",
+    "tests/test_feature_help_sections.py::test_attribute_defaults_and_value",
+    "tests/test_feature_help_sections.py::test_full_help_output",
+    "tests/test_feature_help_sections.py::test_group_sections_come_before_commands",
+    "tests/test_feature_help_sections.py::test_hidden_only_section_is_omitted",
+    "tests/test_feature_help_sections.py::test_invalid_section_rejected[   ]",
+    "tests/test_feature_help_sections.py::test_invalid_section_rejected[5]",
+    "tests/test_feature_help_sections.py::test_invalid_section_rejected[]",
+    "tests/test_feature_help_sections.py::test_no_default_section_when_everything_is_sectioned",
+    "tests/test_feature_help_sections.py::test_options_still_parse_normally",
+    "tests/test_feature_help_sections.py::test_section_named_options_merges_into_default",
+    "tests/test_feature_help_sections.py::test_sections_in_first_appearance_order",
+    "tests/test_feature_help_sections.py::test_whitespace_is_stripped"
+  ],
+  "collection_errors": []
+}

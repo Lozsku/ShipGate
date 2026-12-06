@@ -1,0 +1,50 @@
+[    0.0s] == prepare
+[    0.4s] repository pinned at 8.5.1 = cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+[    0.5s] running the existing test suite at the base commit
+[   10.9s] baseline ok: {'passed': 2434, 'skipped': 24, 'xfailed': 1}
+[   10.9s] == generate+validate
+[   11.0s] profiled 17 modules, 43 test files
+[   11.3s] replay: loading candidates from cache/proposals/candidates.json
+[   11.3s]   ACCEPT click-command-aliases: novel vs upstream 08b803cf32ce; new subsystem 'command dispatch', kind 'name resolution and routing'
+[   11.3s]   ACCEPT click-duration-type: novel vs upstream 08b803cf32ce; new subsystem 'parameter types', kind 'value parsing and conversion'
+[   11.3s]   ACCEPT click-option-constraints: novel vs upstream 08b803cf32ce; new subsystem 'parameter validation', kind 'cross-parameter constraints'
+[   11.3s]   ACCEPT click-response-files: novel vs upstream 08b803cf32ce; new subsystem 'argument preprocessing', kind 'file input expansion'
+[   11.3s]   reject click-bytesize-type: overlaps an accepted task (subsystem='parameter types', kind='value parsing and conversion')
+[   11.3s]   ACCEPT click-help-sections: novel vs upstream 08b803cf32ce; new subsystem 'help formatting', kind 'output rendering'
+[   11.3s]   reject click-command-suggestions: already exists upstream (08b803cf32ce): {'get_close_matches': ['src/click/exceptions.py']}
+[   11.3s]   reject click-hex-colors: quota reached
+[   11.3s] replay: click-command-aliases -> validating
+[   51.7s]   [PASS] click-command-aliases: f2p=19 p2p=2434 mutation=0.9853 errors=0
+[   51.7s] replay: click-duration-type -> validating
+[   83.3s]   [PASS] click-duration-type: f2p=42 p2p=2434 mutation=0.9859 errors=0
+[   83.4s] replay: click-option-constraints -> validating
+[  110.0s]   [PASS] click-option-constraints: f2p=21 p2p=2437 mutation=0.96 errors=0
+[  110.0s] replay: click-response-files -> validating
+[  138.1s]   [PASS] click-response-files: f2p=22 p2p=2436 mutation=1.0 errors=0
+[  138.1s] replay: click-help-sections -> validating
+[  152.5s]   [PASS] click-help-sections: f2p=13 p2p=2434 mutation=1.0 errors=0
+[  152.5s] == package
+[  152.5s]   packaged tasks/click-command-aliases
+[  152.5s]   packaged tasks/click-duration-type
+[  152.5s]   packaged tasks/click-option-constraints
+[  152.5s]   packaged tasks/click-response-files
+[  152.5s]   packaged tasks/click-help-sections
+[  152.5s] == harbor
+[  158.2s]   harbor lint click-command-aliases: exit=0 clean
+[  158.2s]   harbor lint click-duration-type: exit=0 clean
+[  158.2s]   harbor lint click-help-sections: exit=0 clean
+[  158.2s]   harbor lint click-option-constraints: exit=0 clean
+[  158.2s]   harbor lint click-response-files: exit=0 clean
+[  203.6s]   harbor nop    click-command-aliases: reward=0.0 expected=0.0 OK (45.3s)
+[  243.6s]   harbor oracle click-command-aliases: reward=1.0 expected=1.0 OK (40.0s)
+[  283.7s]   harbor nop    click-duration-type: reward=0.0 expected=0.0 OK (40.1s)
+[  323.3s]   harbor oracle click-duration-type: reward=1.0 expected=1.0 OK (39.6s)
+[  362.5s]   harbor nop    click-help-sections: reward=0.0 expected=0.0 OK (39.2s)
+[  402.0s]   harbor oracle click-help-sections: reward=1.0 expected=1.0 OK (39.4s)
+[  442.3s]   harbor nop    click-option-constraints: reward=0.0 expected=0.0 OK (40.4s)
+[  481.9s]   harbor oracle click-option-constraints: reward=1.0 expected=1.0 OK (39.6s)
+[  520.8s]   harbor nop    click-response-files: reward=0.0 expected=0.0 OK (38.8s)
+[  560.9s]   harbor oracle click-response-files: reward=1.0 expected=1.0 OK (40.1s)
+[  561.5s] == report
+[  561.5s] wrote evidence/REPORT.md
+[  561.5s] done: {'prepare': 10.9, 'generate+validate': 141.6, 'package': 0.0, 'harbor': 409.0, 'report': 0.0}

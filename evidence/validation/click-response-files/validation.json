@@ -1,0 +1,53 @@
+{
+  "slug": "click-response-files",
+  "patch_files": [
+    "src/click/core.py"
+  ],
+  "regions": [
+    "src/click/core.py:Command.make_context",
+    "src/click/core.py:Context.__init__",
+    "src/click/core.py:_expand_response_files"
+  ],
+  "lines_added": 95,
+  "fail_to_pass": [
+    "tests/test_feature_response_files.py::test_bare_prefix_is_literal",
+    "tests/test_feature_response_files.py::test_basic_expansion",
+    "tests/test_feature_response_files.py::test_custom_prefix",
+    "tests/test_feature_response_files.py::test_double_dash_inside_file_stops_expansion",
+    "tests/test_feature_response_files.py::test_double_dash_stops_expansion",
+    "tests/test_feature_response_files.py::test_double_dash_token_is_kept",
+    "tests/test_feature_response_files.py::test_escape_with_doubled_prefix",
+    "tests/test_feature_response_files.py::test_group_subcommand_args_from_file",
+    "tests/test_feature_response_files.py::test_invalid_prefix[ ]",
+    "tests/test_feature_response_files.py::test_invalid_prefix[1]",
+    "tests/test_feature_response_files.py::test_invalid_prefix[@ ]",
+    "tests/test_feature_response_files.py::test_invalid_prefix[]",
+    "tests/test_feature_response_files.py::test_missing_file",
+    "tests/test_feature_response_files.py::test_missing_file_exact_message",
+    "tests/test_feature_response_files.py::test_nested_relative_to_including_file",
+    "tests/test_feature_response_files.py::test_non_utf8_file_is_reported",
+    "tests/test_feature_response_files.py::test_position_is_preserved",
+    "tests/test_feature_response_files.py::test_prefix_inherited_by_child_context",
+    "tests/test_feature_response_files.py::test_quotes_and_comments",
+    "tests/test_feature_response_files.py::test_recursive_inclusion_is_an_error",
+    "tests/test_feature_response_files.py::test_same_file_twice_is_allowed",
+    "tests/test_feature_response_files.py::test_unbalanced_quotes"
+  ],
+  "pass_to_pass_new_guards": [
+    "tests/test_feature_response_files.py::test_disabled_by_default",
+    "tests/test_feature_response_files.py::test_shlex_not_imported_eagerly"
+  ],
+  "pass_to_pass_count": 2436,
+  "feature_tests_total": 24,
+  "flaky": [],
+  "mutation": {
+    "candidates": 49,
+    "evaluated": 49,
+    "killed": 49,
+    "survived": 0,
+    "score": 1.0,
+    "log_tail": "nt changed\n[killed  ] src/click/core.py L2242: True->False\n[killed  ] src/click/core.py L2243: drop statement\n[killed  ] src/click/core.py L2246: negate condition\n[killed  ] src/click/core.py L2246: binop Mult->FloorDiv\n[killed  ] src/click/core.py L2246: 2->3\n[killed  ] src/click/core.py L2247: drop statement\n[killed  ] src/click/core.py L2250: negate condition\n[killed  ] src/click/core.py L2250: boolop Or swapped\n[killed  ] src/click/core.py L2250: drop 'not'\n[killed  ] src/click/core.py L2250: compare Eq->NotEq\n[killed  ] src/click/core.py L2251: drop statement\n[killed  ] src/click/core.py L2255: compare Is->IsNot\n[killed  ] src/click/core.py L2258: negate condition\n[killed  ] src/click/core.py L2258: compare In->NotIn\n[killed  ] src/click/core.py L2259: drop raise\n[killed  ] src/click/core.py L2260: string constant changed\n[killed  ] src/click/core.py L2267: string constant changed\n[killed  ] src/click/core.py L2270: boolop Or swapped\n[killed  ] src/click/core.py L2270: string constant changed\n[killed  ] src/click/core.py L2271: drop raise\n[killed  ] src/click/core.py L2272: string constant changed\n[killed  ] src/click/core.py L2279: True->False\n[killed  ] src/click/core.py L2279: True->False\n[killed  ] src/click/core.py L2281: drop raise\n[killed  ] src/click/core.py L2282: string constant changed\n[killed  ] src/click/core.py L2288: drop statement\n[killed  ] src/click/core.py L2290: drop statement\n[killed  ] src/click/core.py L2291: return None\nmutation score 1.0 (49/49)\n"
+  },
+  "errors": [],
+  "ok": true
+}

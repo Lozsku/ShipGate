@@ -1,0 +1,31 @@
+{
+  "reward": 0.0,
+  "f2p_total": 42,
+  "f2p_passed": 0,
+  "p2p_total": 2434,
+  "p2p_failed": 0,
+  "p2p_failed_examples": [],
+  "f2p_failed_examples": [
+    "tests/test_feature_duration_type.py::test_argument_with_bounds_error_in_cli",
+    "tests/test_feature_duration_type.py::test_cli_option_and_default",
+    "tests/test_feature_duration_type.py::test_convert_invalid[   ]",
+    "tests/test_feature_duration_type.py::test_convert_invalid[-5s]",
+    "tests/test_feature_duration_type.py::test_convert_invalid[1.h]",
+    "tests/test_feature_duration_type.py::test_convert_invalid[10x]",
+    "tests/test_feature_duration_type.py::test_convert_invalid[1e3]",
+    "tests/test_feature_duration_type.py::test_convert_invalid[1h 30m]",
+    "tests/test_feature_duration_type.py::test_convert_invalid[1h1h]",
+    "tests/test_feature_duration_type.py::test_convert_invalid[30m1h]",
+    "tests/test_feature_duration_type.py::test_convert_invalid[5mss]",
+    "tests/test_feature_duration_type.py::test_convert_invalid[]",
+    "tests/test_feature_duration_type.py::test_convert_invalid[abc]",
+    "tests/test_feature_duration_type.py::test_convert_invalid[h]",
+    "tests/test_feature_duration_type.py::test_convert_invalid[s10]",
+    "tests/test_feature_duration_type.py::test_convert_valid[  15m  -expected10]",
+    "tests/test_feature_duration_type.py::test_convert_valid[0s-expected11]",
+    "tests/test_feature_duration_type.py::test_convert_valid[1.5-expected1]",
+    "tests/test_feature_duration_type.py::test_convert_valid[1.5h-expected8]",
+    "tests/test_feature_duration_type.py::test_convert_valid[10m-expected3]"
+  ],
+  "collection_errors": []
+}

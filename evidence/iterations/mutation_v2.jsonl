@@ -1,0 +1,5 @@
+{"slug": "click-command-aliases", "score": 0.9853, "killed": 67, "evaluated": 68, "survivors": ["L2206: boolop And swapped"]}
+{"slug": "click-duration-type", "score": 1.0, "killed": 71, "evaluated": 71, "survivors": []}
+{"slug": "click-help-sections", "score": 1.0, "killed": 19, "evaluated": 19, "survivors": []}
+{"slug": "click-option-constraints", "score": 0.96, "killed": 48, "evaluated": 50, "survivors": ["L3144: string constant changed", "L3150: string constant changed"]}
+{"slug": "click-response-files", "score": 1.0, "killed": 49, "evaluated": 49, "survivors": []}

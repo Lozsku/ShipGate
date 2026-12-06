@@ -1,0 +1,220 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..8342b1c 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -590,6 +592,137 @@ class DateTime(ParamType[datetime]):
+         return "DateTime"
+ 
+ 
++class DurationInfoDict(ParamTypeInfoDict):
++    min: float | None
++    max: float | None
++
++
++_DURATION_UNITS: dict[str, timedelta] = {
++    "w": timedelta(weeks=1),
++    "d": timedelta(days=1),
++    "h": timedelta(hours=1),
++    "m": timedelta(minutes=1),
++    "s": timedelta(seconds=1),
++    "ms": timedelta(milliseconds=1),
++}
++_DURATION_ORDER = list(_DURATION_UNITS)
++_DURATION_SEGMENT = re.compile(r"(\d+(?:\.\d+)?)(ms|w|d|h|m|s)", re.IGNORECASE)
++_DURATION_NUMBER = re.compile(r"\d+(?:\.\d+)?")
++
++
++class Duration(ParamType[timedelta]):
++    """Convert a human readable duration such as ``1h30m`` or ``90s`` into a
++    :class:`datetime.timedelta`.
++
++    A duration is one or more ``<number><unit>`` segments with no spaces
++    between them. Units are ``w``, ``d``, ``h``, ``m``, ``s`` and ``ms``
++    (case-insensitive) and must appear from largest to smallest, each at
++    most once. A plain number is a number of seconds.
++
++    :param min: Smallest accepted duration, inclusive.
++    :param max: Largest accepted duration, inclusive.
++
++    .. versionadded:: 8.6
++    """
++
++    name = "duration"
++
++    def __init__(
++        self, min: timedelta | None = None, max: timedelta | None = None
++    ) -> None:
++        if min is not None and max is not None and min > max:
++            raise ValueError("'min' must not be greater than 'max'.")
++
++        self.min = min
++        self.max = max
++
++    def to_info_dict(self) -> DurationInfoDict:
++        return {
++            "min": None if self.min is None else self.min.total_seconds(),
++            "max": None if self.max is None else self.max.total_seconds(),
++            **super().to_info_dict(),
++        }
++
++    def _parse(self, text: str) -> timedelta | None:
++        text = text.strip()
++
++        if not text:
++            return None
++
++        if _DURATION_NUMBER.fullmatch(text):
++            return timedelta(seconds=float(text))
++
++        total = timedelta()
++        pos = 0
++        last_index = -1
++
++        while pos < len(text):
++            match = _DURATION_SEGMENT.match(text, pos)
++
++            if match is None:
++                return None
++
++            unit = match.group(2).lower()
++            index = _DURATION_ORDER.index(unit)
++
++            if index <= last_index:
++                return None
++
++            total += _DURATION_UNITS[unit] * float(match.group(1))
++            last_index = index
++            pos = match.end()
++
++        return total
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        result: timedelta | None
++
++        try:
++            if isinstance(value, timedelta):
++                result = value
++            elif isinstance(value, (int, float)) and not isinstance(value, bool):
++                result = timedelta(seconds=value) if value >= 0 else None
++            elif isinstance(value, str):
++                result = self._parse(value)
++            else:
++                result = None
++        except (OverflowError, ValueError):
++            # Infinite, NaN or absurdly large values.
++            result = None
++
++        if result is None or result < timedelta():
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++        if self.min is not None and result < self.min:
++            self.fail(
++                _("{value!r} is below the minimum duration of {min}.").format(
++                    value=value, min=self.min
++                ),
++                param,
++                ctx,
++            )
++
++        if self.max is not None and result > self.max:
++            self.fail(
++                _("{value!r} is above the maximum duration of {max}.").format(
++                    value=value, max=self.max
++                ),
++                param,
++                ctx,
++            )
++
++        return result
++
++    def __repr__(self) -> str:
++        return "Duration"
++
++
+ class _NumberParamTypeBase(
+     ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+ ):
+@@ -687,7 +820,7 @@ class _NumberRangeBase(
+ 
+         if lt_min or gt_max:
+             self.fail(
+-                _("{value} is not in the range {range}.").format(
++                _("{value} is outside the range {range}.").format(
+                     value=rv, range=self._describe_range()
+                 ),
+                 param,
+diff --git a/tests/test_options.py b/tests/test_options.py
+index de00532..1dacfef 100644
+--- a/tests/test_options.py
++++ b/tests/test_options.py
+@@ -161,7 +161,7 @@ def test_counting(runner):
+ 
+     result = runner.invoke(cli, ["-vvvv"])
+     assert result.exception
+-    assert "Invalid value for '-v': 4 is not in the range 0<=x<=3." in result.output
++    assert "Invalid value for '-v': 4 is outside the range 0<=x<=3." in result.output
+ 
+     result = runner.invoke(cli, [])
+     assert not result.exception
+diff --git a/tests/test_termui.py b/tests/test_termui.py
+index e4e0d6c..99db855 100644
+--- a/tests/test_termui.py
++++ b/tests/test_termui.py
+@@ -1849,7 +1849,7 @@ class _ApostropheReprType(click.ParamType):
+         pytest.param(
+             click.IntRange(min=10, max=99),
+             "1",
+-            "is not in the range",
++            "is outside the range",
+             None,
+             id="intrange-numeric-substring-not-masked",
+         ),
+diff --git a/tests/test_types/test_IntRange.py b/tests/test_types/test_IntRange.py
+index 7950a23..b1c9627 100644
+--- a/tests/test_types/test_IntRange.py
++++ b/tests/test_types/test_IntRange.py
+@@ -24,9 +24,9 @@ def test_range(type, value, expect):
+ @pytest.mark.parametrize(
+     ("type", "value", "expect"),
+     [
+-        (click.IntRange(0, 5), "6", "6 is not in the range 0<=x<=5."),
+-        (click.IntRange(5), "4", "4 is not in the range x>=5."),
+-        (click.IntRange(max=5), "6", "6 is not in the range x<=5."),
++        (click.IntRange(0, 5), "6", "6 is outside the range 0<=x<=5."),
++        (click.IntRange(5), "4", "4 is outside the range x>=5."),
++        (click.IntRange(max=5), "6", "6 is outside the range x<=5."),
+         (click.IntRange(0, 5, min_open=True), 0, "0<x<=5"),
+         (click.IntRange(0, 5, max_open=True), 5, "0<=x<5"),
+     ],

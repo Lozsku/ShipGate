@@ -1,0 +1,21 @@
+[
+  "tests/test_feature_command_aliases.py::test_alias_conflicting_with_command_name_raises",
+  "tests/test_feature_command_aliases.py::test_alias_conflicting_with_other_alias_raises",
+  "tests/test_feature_command_aliases.py::test_alias_with_token_normalize_func",
+  "tests/test_feature_command_aliases.py::test_aliases_from_group_constructor_sequence",
+  "tests/test_feature_command_aliases.py::test_command_collection_resolves_source_aliases",
+  "tests/test_feature_command_aliases.py::test_command_name_conflicting_with_alias_raises",
+  "tests/test_feature_command_aliases.py::test_command_stores_aliases",
+  "tests/test_feature_command_aliases.py::test_get_command_resolves_alias",
+  "tests/test_feature_command_aliases.py::test_help_lists_aliases_in_parentheses",
+  "tests/test_feature_command_aliases.py::test_hidden_command_alias_still_invokable_but_not_listed",
+  "tests/test_feature_command_aliases.py::test_invalid_alias_definitions",
+  "tests/test_feature_command_aliases.py::test_invoke_by_alias",
+  "tests/test_feature_command_aliases.py::test_invoke_by_second_alias_and_canonical_name",
+  "tests/test_feature_command_aliases.py::test_list_commands_excludes_aliases",
+  "tests/test_feature_command_aliases.py::test_nested_group_alias",
+  "tests/test_feature_command_aliases.py::test_reregistering_command_replaces_its_aliases",
+  "tests/test_feature_command_aliases.py::test_shell_completion_offers_only_canonical_names",
+  "tests/test_feature_command_aliases.py::test_unknown_command_suggests_alias",
+  "tests/test_feature_command_aliases.py::test_usage_uses_canonical_name_when_called_by_alias"
+]

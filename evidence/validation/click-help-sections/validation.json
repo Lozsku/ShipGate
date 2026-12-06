@@ -1,0 +1,40 @@
+{
+  "slug": "click-help-sections",
+  "patch_files": [
+    "src/click/core.py"
+  ],
+  "regions": [
+    "src/click/core.py:Command.format_options",
+    "src/click/core.py:Option.__init__"
+  ],
+  "lines_added": 35,
+  "fail_to_pass": [
+    "tests/test_feature_help_sections.py::test_arguments_are_not_affected",
+    "tests/test_feature_help_sections.py::test_attribute_defaults_and_value",
+    "tests/test_feature_help_sections.py::test_full_help_output",
+    "tests/test_feature_help_sections.py::test_group_sections_come_before_commands",
+    "tests/test_feature_help_sections.py::test_hidden_only_section_is_omitted",
+    "tests/test_feature_help_sections.py::test_invalid_section_rejected[   ]",
+    "tests/test_feature_help_sections.py::test_invalid_section_rejected[5]",
+    "tests/test_feature_help_sections.py::test_invalid_section_rejected[]",
+    "tests/test_feature_help_sections.py::test_no_default_section_when_everything_is_sectioned",
+    "tests/test_feature_help_sections.py::test_options_still_parse_normally",
+    "tests/test_feature_help_sections.py::test_section_named_options_merges_into_default",
+    "tests/test_feature_help_sections.py::test_sections_in_first_appearance_order",
+    "tests/test_feature_help_sections.py::test_whitespace_is_stripped"
+  ],
+  "pass_to_pass_new_guards": [],
+  "pass_to_pass_count": 2434,
+  "feature_tests_total": 13,
+  "flaky": [],
+  "mutation": {
+    "candidates": 19,
+    "evaluated": 19,
+    "killed": 19,
+    "survived": 0,
+    "score": 1.0,
+    "log_tail": "[killed  ] src/click/core.py L1309: negate condition\n[killed  ] src/click/core.py L1309: boolop Or swapped\n[killed  ] src/click/core.py L1309: compare Is->IsNot\n[killed  ] src/click/core.py L1312: string constant changed\n[killed  ] src/click/core.py L1314: negate condition\n[killed  ] src/click/core.py L1314: boolop Or swapped\n[killed  ] src/click/core.py L1314: compare Is->IsNot\n[killed  ] src/click/core.py L1314: compare Eq->NotEq\n[killed  ] src/click/core.py L1314: string constant changed\n[killed  ] src/click/core.py L1317: drop statement\n[killed  ] src/click/core.py L1325: drop statement\n[killed  ] src/click/core.py L3077: negate condition\n[killed  ] src/click/core.py L3077: boolop And swapped\n[killed  ] src/click/core.py L3077: compare IsNot->Is\n[killed  ] src/click/core.py L3078: boolop Or swapped\n[killed  ] src/click/core.py L3078: drop 'not'\n[killed  ] src/click/core.py L3078: drop 'not'\n[killed  ] src/click/core.py L3080: drop raise\n[killed  ] src/click/core.py L3087: compare IsNot->Is\nmutation score 1.0 (19/19)\n"
+  },
+  "errors": [],
+  "ok": true
+}

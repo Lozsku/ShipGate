@@ -1,0 +1,23 @@
+[
+  "tests/test_feature_option_constraints.py::test_conflict_is_checked_regardless_of_order",
+  "tests/test_feature_option_constraints.py::test_conflict_on_command_line",
+  "tests/test_feature_option_constraints.py::test_constraint_with_argument_target",
+  "tests/test_feature_option_constraints.py::test_constraints_in_group_subcommand",
+  "tests/test_feature_option_constraints.py::test_default_map_does_not_trigger_conflict",
+  "tests/test_feature_option_constraints.py::test_default_values_do_not_satisfy_requires",
+  "tests/test_feature_option_constraints.py::test_envvar_counts_as_explicit_for_trigger",
+  "tests/test_feature_option_constraints.py::test_exact_error_lines",
+  "tests/test_feature_option_constraints.py::test_explicit_false_flag_still_counts",
+  "tests/test_feature_option_constraints.py::test_help_is_not_blocked_by_constraints",
+  "tests/test_feature_option_constraints.py::test_invalid_constraint_definitions",
+  "tests/test_feature_option_constraints.py::test_multiple_names_checked_in_order_conflicts_first",
+  "tests/test_feature_option_constraints.py::test_no_constraint_triggered",
+  "tests/test_feature_option_constraints.py::test_option_attributes",
+  "tests/test_feature_option_constraints.py::test_options_checked_in_declaration_order",
+  "tests/test_feature_option_constraints.py::test_other_errors_reported_first",
+  "tests/test_feature_option_constraints.py::test_requires_missing",
+  "tests/test_feature_option_constraints.py::test_requires_satisfied_by_envvar",
+  "tests/test_feature_option_constraints.py::test_shell_completion_ignores_constraints",
+  "tests/test_feature_option_constraints.py::test_unknown_conflicts_with_name_raises_at_definition",
+  "tests/test_feature_option_constraints.py::test_unknown_parameter_name_raises_at_definition"
+]

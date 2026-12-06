@@ -1,0 +1,19 @@
+applied agent patch (150 lines)
+=========================== short test summary info ============================
+FAILED tests/test_feature_duration_type.py::test_min_max_inclusive_bounds - F...
+FAILED tests/test_feature_duration_type.py::test_argument_with_bounds_error_in_cli
+2 failed, 2474 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.42s
+pytest exit code: 1
+{
+  "reward": 0.952381,
+  "f2p_total": 42,
+  "f2p_passed": 40,
+  "p2p_total": 2434,
+  "p2p_failed": 0,
+  "p2p_failed_examples": [],
+  "f2p_failed_examples": [
+    "tests/test_feature_duration_type.py::test_argument_with_bounds_error_in_cli",
+    "tests/test_feature_duration_type.py::test_min_max_inclusive_bounds"
+  ],
+  "collection_errors": []
+}

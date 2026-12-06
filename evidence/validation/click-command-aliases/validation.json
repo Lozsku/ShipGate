@@ -1,0 +1,53 @@
+{
+  "slug": "click-command-aliases",
+  "patch_files": [
+    "src/click/core.py"
+  ],
+  "regions": [
+    "src/click/core.py:Command.__init__",
+    "src/click/core.py:Group.__init__",
+    "src/click/core.py:Group._alias_target",
+    "src/click/core.py:Group._all_aliases",
+    "src/click/core.py:Group._register_aliases",
+    "src/click/core.py:Group.add_command",
+    "src/click/core.py:Group.format_commands",
+    "src/click/core.py:Group.get_command",
+    "src/click/core.py:Group.resolve_command"
+  ],
+  "lines_added": 115,
+  "fail_to_pass": [
+    "tests/test_feature_command_aliases.py::test_alias_conflicting_with_command_name_raises",
+    "tests/test_feature_command_aliases.py::test_alias_conflicting_with_other_alias_raises",
+    "tests/test_feature_command_aliases.py::test_alias_with_token_normalize_func",
+    "tests/test_feature_command_aliases.py::test_aliases_from_group_constructor_sequence",
+    "tests/test_feature_command_aliases.py::test_command_collection_resolves_source_aliases",
+    "tests/test_feature_command_aliases.py::test_command_name_conflicting_with_alias_raises",
+    "tests/test_feature_command_aliases.py::test_command_stores_aliases",
+    "tests/test_feature_command_aliases.py::test_get_command_resolves_alias",
+    "tests/test_feature_command_aliases.py::test_help_lists_aliases_in_parentheses",
+    "tests/test_feature_command_aliases.py::test_hidden_command_alias_still_invokable_but_not_listed",
+    "tests/test_feature_command_aliases.py::test_invalid_alias_definitions",
+    "tests/test_feature_command_aliases.py::test_invoke_by_alias",
+    "tests/test_feature_command_aliases.py::test_invoke_by_second_alias_and_canonical_name",
+    "tests/test_feature_command_aliases.py::test_list_commands_excludes_aliases",
+    "tests/test_feature_command_aliases.py::test_nested_group_alias",
+    "tests/test_feature_command_aliases.py::test_reregistering_command_replaces_its_aliases",
+    "tests/test_feature_command_aliases.py::test_shell_completion_offers_only_canonical_names",
+    "tests/test_feature_command_aliases.py::test_unknown_command_suggests_alias",
+    "tests/test_feature_command_aliases.py::test_usage_uses_canonical_name_when_called_by_alias"
+  ],
+  "pass_to_pass_new_guards": [],
+  "pass_to_pass_count": 2434,
+  "feature_tests_total": 19,
+  "flaky": [],
+  "mutation": {
+    "candidates": 68,
+    "evaluated": 68,
+    "killed": 67,
+    "survived": 1,
+    "score": 0.9853,
+    "log_tail": "lled  ] src/click/core.py L1876: compare NotEq->Eq\n[killed  ] src/click/core.py L2035: negate condition\n[killed  ] src/click/core.py L2035: boolop And swapped\n[killed  ] src/click/core.py L2035: compare Is->IsNot\n[killed  ] src/click/core.py L2035: compare In->NotIn\n[killed  ] src/click/core.py L2038: return None\n[killed  ] src/click/core.py L2068: string constant changed\n[killed  ] src/click/core.py L2069: compare Eq->NotEq\n[killed  ] src/click/core.py L2072: negate condition\n[killed  ] src/click/core.py L2073: string constant changed\n[killed  ] src/click/core.py L2073: string constant changed\n[killed  ] src/click/core.py L2073: string constant changed\n[killed  ] src/click/core.py L2195: drop raise\n[killed  ] src/click/core.py L2201: negate condition\n[killed  ] src/click/core.py L2201: compare IsNot->Is\n[killed  ] src/click/core.py L2205: negate condition\n[survived] src/click/core.py L2206: boolop And swapped\n[killed  ] src/click/core.py L2206: compare Is->IsNot\n[killed  ] src/click/core.py L2207: compare NotIn->In\n[killed  ] src/click/core.py L2208: compare In->NotIn\n[killed  ] src/click/core.py L2208: string constant changed\n[killed  ] src/click/core.py L2209: compare IsNot->Is\n[killed  ] src/click/core.py L2215: boolop Or swapped\n[killed  ] src/click/core.py L2221: return None\n[killed  ] src/click/core.py L2221: string constant changed\n[killed  ] src/click/core.py L2224: return None\n[killed  ] src/click/core.py L2224: string constant changed\nmutation score 0.9853 (67/68)\n"
+  },
+  "errors": [],
+  "ok": true
+}

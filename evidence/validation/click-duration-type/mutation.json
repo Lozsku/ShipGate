@@ -1,0 +1,436 @@
+{
+  "candidates": 71,
+  "evaluated": 71,
+  "killed": 70,
+  "survived": 1,
+  "score": 0.9859,
+  "mutants": [
+    {
+      "file": "src/click/types.py",
+      "mutation": "L601: string constant changed",
+      "status": "killed",
+      "seconds": 0.3
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L602: string constant changed",
+      "status": "killed",
+      "seconds": 0.29
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L603: string constant changed",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L604: string constant changed",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L605: string constant changed",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L606: string constant changed",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L601: 1->2",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L602: 1->2",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L603: 1->2",
+      "status": "killed",
+      "seconds": 0.34
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L604: 1->2",
+      "status": "killed",
+      "seconds": 0.34
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L605: 1->2",
+      "status": "killed",
+      "seconds": 0.3
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L606: 1->2",
+      "status": "killed",
+      "seconds": 0.29
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L609: string constant changed",
+      "status": "killed",
+      "seconds": 0.29
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L610: string constant changed",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L628: string constant changed",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L633: negate condition",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L633: boolop And swapped",
+      "status": "killed",
+      "seconds": 0.27
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L633: compare IsNot->Is",
+      "status": "killed",
+      "seconds": 0.29
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L633: compare IsNot->Is",
+      "status": "killed",
+      "seconds": 0.27
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L633: compare Gt->GtE",
+      "status": "killed",
+      "seconds": 0.37
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L634: drop raise",
+      "status": "killed",
+      "seconds": 0.36
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L640: return None",
+      "status": "killed",
+      "seconds": 0.29
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L641: string constant changed",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L642: string constant changed",
+      "status": "killed",
+      "seconds": 0.36
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L641: compare Is->IsNot",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L642: compare Is->IsNot",
+      "status": "killed",
+      "seconds": 0.29
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L649: negate condition",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L649: drop 'not'",
+      "status": "killed",
+      "seconds": 0.3
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L652: negate condition",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L653: return None",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L656: 0->1",
+      "status": "killed",
+      "seconds": 0.26
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L657: 1->2",
+      "status": "survived",
+      "seconds": 0.29
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L659: negate condition",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L659: compare Lt->LtE",
+      "status": "killed",
+      "seconds": 0.29
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L662: negate condition",
+      "status": "killed",
+      "seconds": 0.29
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L662: compare Is->IsNot",
+      "status": "killed",
+      "seconds": 0.31
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L665: 2->3",
+      "status": "killed",
+      "seconds": 0.29
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L668: negate condition",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L668: compare LtE->Lt",
+      "status": "killed",
+      "seconds": 0.37
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L671: drop statement",
+      "status": "killed",
+      "seconds": 0.38
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L671: binop Mult->FloorDiv",
+      "status": "killed",
+      "seconds": 0.36
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L671: 1->2",
+      "status": "killed",
+      "seconds": 0.31
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L675: return None",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L683: negate condition",
+      "status": "killed",
+      "seconds": 0.27
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L685: negate condition",
+      "status": "killed",
+      "seconds": 0.27
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L685: boolop And swapped",
+      "status": "killed",
+      "seconds": 0.27
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L685: drop 'not'",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L686: compare GtE->Gt",
+      "status": "killed",
+      "seconds": 0.29
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L686: 0->1",
+      "status": "killed",
+      "seconds": 0.36
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L687: negate condition",
+      "status": "killed",
+      "seconds": 0.27
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L695: negate condition",
+      "status": "killed",
+      "seconds": 0.27
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L695: boolop Or swapped",
+      "status": "killed",
+      "seconds": 0.27
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L695: compare Is->IsNot",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L695: compare Lt->LtE",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L696: drop statement",
+      "status": "killed",
+      "seconds": 0.29
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L697: string constant changed",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L702: negate condition",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L702: boolop And swapped",
+      "status": "killed",
+      "seconds": 0.27
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L702: compare IsNot->Is",
+      "status": "killed",
+      "seconds": 0.27
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L702: compare Lt->LtE",
+      "status": "killed",
+      "seconds": 0.3
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L703: drop statement",
+      "status": "killed",
+      "seconds": 0.27
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L704: string constant changed",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L711: negate condition",
+      "status": "killed",
+      "seconds": 0.27
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L711: boolop And swapped",
+      "status": "killed",
+      "seconds": 0.27
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L711: compare IsNot->Is",
+      "status": "killed",
+      "seconds": 0.27
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L711: compare Gt->GtE",
+      "status": "killed",
+      "seconds": 0.31
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L712: drop statement",
+      "status": "killed",
+      "seconds": 0.36
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L713: string constant changed",
+      "status": "killed",
+      "seconds": 0.35
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L720: return None",
+      "status": "killed",
+      "seconds": 0.32
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L723: return None",
+      "status": "killed",
+      "seconds": 0.32
+    },
+    {
+      "file": "src/click/types.py",
+      "mutation": "L723: string constant changed",
+      "status": "killed",
+      "seconds": 0.3
+    }
+  ],
+  "log_tail": "/click/types.py L683: negate condition\n[killed  ] src/click/types.py L685: negate condition\n[killed  ] src/click/types.py L685: boolop And swapped\n[killed  ] src/click/types.py L685: drop 'not'\n[killed  ] src/click/types.py L686: compare GtE->Gt\n[killed  ] src/click/types.py L686: 0->1\n[killed  ] src/click/types.py L687: negate condition\n[killed  ] src/click/types.py L695: negate condition\n[killed  ] src/click/types.py L695: boolop Or swapped\n[killed  ] src/click/types.py L695: compare Is->IsNot\n[killed  ] src/click/types.py L695: compare Lt->LtE\n[killed  ] src/click/types.py L696: drop statement\n[killed  ] src/click/types.py L697: string constant changed\n[killed  ] src/click/types.py L702: negate condition\n[killed  ] src/click/types.py L702: boolop And swapped\n[killed  ] src/click/types.py L702: compare IsNot->Is\n[killed  ] src/click/types.py L702: compare Lt->LtE\n[killed  ] src/click/types.py L703: drop statement\n[killed  ] src/click/types.py L704: string constant changed\n[killed  ] src/click/types.py L711: negate condition\n[killed  ] src/click/types.py L711: boolop And swapped\n[killed  ] src/click/types.py L711: compare IsNot->Is\n[killed  ] src/click/types.py L711: compare Gt->GtE\n[killed  ] src/click/types.py L712: drop statement\n[killed  ] src/click/types.py L713: string constant changed\n[killed  ] src/click/types.py L720: return None\n[killed  ] src/click/types.py L723: return None\n[killed  ] src/click/types.py L723: string constant changed\nmutation score 0.9859 (70/71)\n"
+}

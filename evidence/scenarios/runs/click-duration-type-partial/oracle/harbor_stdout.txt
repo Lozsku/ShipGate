@@ -1,0 +1,22 @@
+  1/1 Mean: 0.952 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:36 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.952 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━━━┳━━━━━━━┓
+┃ Reward   ┃ Count ┃
+┡━━━━━━━━━━╇━━━━━━━┩
+│ 0.952381 │     1 │
+└──────────┴───────┘
+
+Job Info
+Total runtime: 36s
+Results written to 
+/tmp/tf-harbor-nvo2oh25/out-oracle/2026-12-06__12-30-16/result.json
+Inspect results by running `harbor view /tmp/tf-harbor-nvo2oh25/out-oracle`
+Share results by running `harbor upload 
+/tmp/tf-harbor-nvo2oh25/out-oracle/2026-12-06__12-30-16`
+

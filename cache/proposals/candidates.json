@@ -1,0 +1,120 @@
+{
+  "origin": "recorded: authored with Claude (Anthropic) in an interactive Claude Code session, using prompts/propose.md as the brief",
+  "candidates": [
+    {
+      "slug": "click-command-aliases",
+      "title": "Command aliases for groups",
+      "subsystem": "command dispatch",
+      "behaviour_kind": "name resolution and routing",
+      "summary": "Let commands declare alternative names (aliases) that a Group resolves to the canonical command. Aliases must be validated for conflicts at registration time, shown next to the command in help, considered by the 'did you mean' suggestions and kept out of list_commands and shell completion. Invoking via an alias must report the canonical name everywhere (info_name, invoked_subcommand, usage line).",
+      "new_symbols": [
+        "aliases",
+        "command_aliases"
+      ],
+      "touched_modules": [
+        "src/click/core.py"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "slug": "click-duration-type",
+      "title": "Duration parameter type",
+      "subsystem": "parameter types",
+      "behaviour_kind": "value parsing and conversion",
+      "summary": "Add click.Duration, a ParamType that converts strings like '1h30m', '90s' or '250ms' into datetime.timedelta. Units must be ordered from largest to smallest and appear once, bare numbers mean seconds, and optional inclusive min/max bounds produce precise error messages. Must integrate with defaults, envvars and multiple=True.",
+      "new_symbols": [
+        "Duration"
+      ],
+      "touched_modules": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "slug": "click-option-constraints",
+      "title": "Declarative requires/conflicts_with on options",
+      "subsystem": "parameter validation",
+      "behaviour_kind": "cross-parameter constraints",
+      "summary": "Options gain requires= and conflicts_with= lists of parameter names. Constraints trigger and are satisfied only by explicitly provided values (command line or environment), not defaults or default_map. Unknown names fail at command construction; violations raise UsageError with deterministic ordering after all other parse errors.",
+      "new_symbols": [
+        "conflicts_with"
+      ],
+      "touched_modules": [
+        "src/click/core.py"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "slug": "click-help-sections",
+      "title": "Named option sections in --help",
+      "subsystem": "help formatting",
+      "behaviour_kind": "output rendering",
+      "summary": "Options accept help_section='Network' and the help page lists them under their own headings after the default Options section, in first-appearance order, with per-section alignment. Hidden-only sections disappear, a section named 'Options' merges into the default one, and groups print sections before Commands.",
+      "new_symbols": [
+        "help_section"
+      ],
+      "touched_modules": [
+        "src/click/core.py"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "slug": "click-response-files",
+      "title": "Response files (@file arguments)",
+      "subsystem": "argument preprocessing",
+      "behaviour_kind": "file input expansion",
+      "summary": "Opt-in context setting response_file_prefix makes tokens like @args.txt expand into the shell-split contents of that file before parsing. Supports comments and quotes, nested files resolved relative to the including file, escaping with a doubled prefix, '--' to stop expansion, and clear UsageErrors for unreadable files, bad quoting and recursive inclusion.",
+      "new_symbols": [
+        "response_file_prefix"
+      ],
+      "touched_modules": [
+        "src/click/core.py"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "slug": "click-command-suggestions",
+      "title": "'Did you mean' suggestions for unknown subcommands",
+      "subsystem": "error reporting",
+      "behaviour_kind": "fuzzy matching",
+      "summary": "When an unknown subcommand is typed, suggest the closest registered command names using difflib.",
+      "new_symbols": [
+        "get_close_matches"
+      ],
+      "touched_modules": [
+        "src/click/core.py",
+        "src/click/exceptions.py"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "slug": "click-bytesize-type",
+      "title": "ByteSize parameter type",
+      "subsystem": "parameter types",
+      "behaviour_kind": "value parsing and conversion",
+      "summary": "Add click.ByteSize that converts '10MB', '1.5GiB' into an integer number of bytes with optional bounds.",
+      "new_symbols": [
+        "ByteSize"
+      ],
+      "touched_modules": [
+        "src/click/types.py"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "slug": "click-hex-colors",
+      "title": "Hex colour strings in click.style",
+      "subsystem": "terminal styling",
+      "behaviour_kind": "ansi rendering",
+      "summary": "Let click.style and secho accept '#rrggbb' and '#rgb' strings for fg/bg, rendered as 24-bit ANSI sequences, with ValueError for malformed values.",
+      "new_symbols": [
+        "_hex_to_rgb"
+      ],
+      "touched_modules": [
+        "src/click/termui.py"
+      ],
+      "difficulty": "medium"
+    }
+  ]
+}

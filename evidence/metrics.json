@@ -1,0 +1,276 @@
+{
+  "repository": "pallets/click",
+  "base_ref": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "baseline": {
+    "passed": 2434,
+    "skipped": 24,
+    "xfailed": 1
+  },
+  "selection": {
+    "upstream_ref": "main",
+    "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "decisions": [
+      {
+        "slug": "click-command-aliases",
+        "accepted": true,
+        "reason": "novel vs upstream 08b803cf32ce; new subsystem 'command dispatch', kind 'name resolution and routing'"
+      },
+      {
+        "slug": "click-duration-type",
+        "accepted": true,
+        "reason": "novel vs upstream 08b803cf32ce; new subsystem 'parameter types', kind 'value parsing and conversion'"
+      },
+      {
+        "slug": "click-option-constraints",
+        "accepted": true,
+        "reason": "novel vs upstream 08b803cf32ce; new subsystem 'parameter validation', kind 'cross-parameter constraints'"
+      },
+      {
+        "slug": "click-response-files",
+        "accepted": true,
+        "reason": "novel vs upstream 08b803cf32ce; new subsystem 'argument preprocessing', kind 'file input expansion'"
+      },
+      {
+        "slug": "click-bytesize-type",
+        "accepted": false,
+        "reason": "overlaps an accepted task (subsystem='parameter types', kind='value parsing and conversion')"
+      },
+      {
+        "slug": "click-help-sections",
+        "accepted": true,
+        "reason": "novel vs upstream 08b803cf32ce; new subsystem 'help formatting', kind 'output rendering'"
+      },
+      {
+        "slug": "click-command-suggestions",
+        "accepted": false,
+        "reason": "already exists upstream (08b803cf32ce): {'get_close_matches': ['src/click/exceptions.py']}"
+      },
+      {
+        "slug": "click-hex-colors",
+        "accepted": false,
+        "reason": "quota reached"
+      }
+    ],
+    "accepted": [
+      "click-command-aliases",
+      "click-duration-type",
+      "click-option-constraints",
+      "click-response-files",
+      "click-help-sections"
+    ]
+  },
+  "tasks": [
+    {
+      "slug": "click-command-aliases",
+      "title": "Command aliases for groups",
+      "subsystem": "command dispatch",
+      "kind": "name resolution and routing",
+      "difficulty": "hard",
+      "files": [
+        "src/click/core.py"
+      ],
+      "regions": [
+        "src/click/core.py:Command.__init__",
+        "src/click/core.py:Group.__init__",
+        "src/click/core.py:Group._alias_target",
+        "src/click/core.py:Group._all_aliases",
+        "src/click/core.py:Group._register_aliases",
+        "src/click/core.py:Group.add_command",
+        "src/click/core.py:Group.format_commands",
+        "src/click/core.py:Group.get_command",
+        "src/click/core.py:Group.resolve_command"
+      ],
+      "lines_added": 115,
+      "f2p": 19,
+      "p2p": 2434,
+      "guards": 0,
+      "flaky": 0,
+      "mutation_score": 0.9853,
+      "mutants": "67/68",
+      "instruction_chars": 4081,
+      "harbor_nop": 0.0,
+      "harbor_oracle": 1.0
+    },
+    {
+      "slug": "click-duration-type",
+      "title": "Duration parameter type",
+      "subsystem": "parameter types",
+      "kind": "value parsing and conversion",
+      "difficulty": "hard",
+      "files": [
+        "src/click/__init__.py",
+        "src/click/types.py"
+      ],
+      "regions": [
+        "src/click/__init__.py:<module>",
+        "src/click/types.py:Duration.__init__",
+        "src/click/types.py:Duration.__repr__",
+        "src/click/types.py:Duration._parse",
+        "src/click/types.py:Duration.convert",
+        "src/click/types.py:Duration.to_info_dict",
+        "src/click/types.py:DurationInfoDict"
+      ],
+      "lines_added": 134,
+      "f2p": 42,
+      "p2p": 2434,
+      "guards": 0,
+      "flaky": 0,
+      "mutation_score": 0.9859,
+      "mutants": "70/71",
+      "instruction_chars": 3676,
+      "harbor_nop": 0.0,
+      "harbor_oracle": 1.0
+    },
+    {
+      "slug": "click-option-constraints",
+      "title": "Declarative requires/conflicts_with on options",
+      "subsystem": "parameter validation",
+      "kind": "cross-parameter constraints",
+      "difficulty": "hard",
+      "files": [
+        "src/click/core.py"
+      ],
+      "regions": [
+        "src/click/core.py:Command.__init__",
+        "src/click/core.py:Command._check_option_constraints",
+        "src/click/core.py:Command._validate_option_constraints",
+        "src/click/core.py:Command.parse_args",
+        "src/click/core.py:Option.__init__",
+        "src/click/core.py:_constraint_names"
+      ],
+      "lines_added": 103,
+      "f2p": 21,
+      "p2p": 2437,
+      "guards": 3,
+      "flaky": 0,
+      "mutation_score": 0.96,
+      "mutants": "48/50",
+      "instruction_chars": 3976,
+      "harbor_nop": 0.0,
+      "harbor_oracle": 1.0
+    },
+    {
+      "slug": "click-response-files",
+      "title": "Response files (@file arguments)",
+      "subsystem": "argument preprocessing",
+      "kind": "file input expansion",
+      "difficulty": "hard",
+      "files": [
+        "src/click/core.py"
+      ],
+      "regions": [
+        "src/click/core.py:Command.make_context",
+        "src/click/core.py:Context.__init__",
+        "src/click/core.py:_expand_response_files"
+      ],
+      "lines_added": 95,
+      "f2p": 22,
+      "p2p": 2436,
+      "guards": 2,
+      "flaky": 0,
+      "mutation_score": 1.0,
+      "mutants": "49/49",
+      "instruction_chars": 3953,
+      "harbor_nop": 0.0,
+      "harbor_oracle": 1.0
+    },
+    {
+      "slug": "click-help-sections",
+      "title": "Named option sections in --help",
+      "subsystem": "help formatting",
+      "kind": "output rendering",
+      "difficulty": "medium",
+      "files": [
+        "src/click/core.py"
+      ],
+      "regions": [
+        "src/click/core.py:Command.format_options",
+        "src/click/core.py:Option.__init__"
+      ],
+      "lines_added": 35,
+      "f2p": 13,
+      "p2p": 2434,
+      "guards": 0,
+      "flaky": 0,
+      "mutation_score": 1.0,
+      "mutants": "19/19",
+      "instruction_chars": 2851,
+      "harbor_nop": 0.0,
+      "harbor_oracle": 1.0
+    }
+  ],
+  "diversity": {
+    "pairs": [
+      {
+        "a": "click-command-aliases",
+        "b": "click-duration-type",
+        "region_overlap": 0.0,
+        "instruction_overlap": 0.018
+      },
+      {
+        "a": "click-command-aliases",
+        "b": "click-option-constraints",
+        "region_overlap": 0.071,
+        "instruction_overlap": 0.033
+      },
+      {
+        "a": "click-command-aliases",
+        "b": "click-response-files",
+        "region_overlap": 0.0,
+        "instruction_overlap": 0.022
+      },
+      {
+        "a": "click-command-aliases",
+        "b": "click-help-sections",
+        "region_overlap": 0.0,
+        "instruction_overlap": 0.028
+      },
+      {
+        "a": "click-duration-type",
+        "b": "click-option-constraints",
+        "region_overlap": 0.0,
+        "instruction_overlap": 0.021
+      },
+      {
+        "a": "click-duration-type",
+        "b": "click-response-files",
+        "region_overlap": 0.0,
+        "instruction_overlap": 0.025
+      },
+      {
+        "a": "click-duration-type",
+        "b": "click-help-sections",
+        "region_overlap": 0.0,
+        "instruction_overlap": 0.029
+      },
+      {
+        "a": "click-option-constraints",
+        "b": "click-response-files",
+        "region_overlap": 0.0,
+        "instruction_overlap": 0.035
+      },
+      {
+        "a": "click-option-constraints",
+        "b": "click-help-sections",
+        "region_overlap": 0.143,
+        "instruction_overlap": 0.037
+      },
+      {
+        "a": "click-response-files",
+        "b": "click-help-sections",
+        "region_overlap": 0.0,
+        "instruction_overlap": 0.032
+      }
+    ],
+    "max_region_overlap": 0.143,
+    "ok": true
+  },
+  "harbor_all_ok": true,
+  "timings_sec": {
+    "prepare": 10.9,
+    "generate+validate": 141.6,
+    "package": 0.0,
+    "harbor": 409.0
+  }
+}

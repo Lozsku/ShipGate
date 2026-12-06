@@ -1,0 +1,10 @@
+.work/
+__pycache__/
+*.pyc
+.venv/
+out/
+jobs/
+demo/*.mp4
+innodata-task-factory.zip
+demo/
+docs/presentation.*

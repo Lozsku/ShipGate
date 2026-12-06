@@ -1,0 +1,127 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..9edf97e 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -360,6 +360,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        response_file_prefix: str | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -470,6 +471,25 @@ class Context:
+         #: options, choices, commands etc.
+         self.token_normalize_func = token_normalize_func
+ 
++        if response_file_prefix is None and parent is not None:
++            response_file_prefix = parent.response_file_prefix
++
++        if response_file_prefix is not None and (
++            not isinstance(response_file_prefix, str)
++            or not response_file_prefix
++            or any(c.isspace() for c in response_file_prefix)
++        ):
++            raise ValueError(
++                "'response_file_prefix' must be a non-empty string without"
++                " whitespace."
++            )
++
++        #: When set, command line tokens starting with this prefix name a
++        #: response file whose contents are spliced into the arguments.
++        #:
++        #: .. versionadded:: 8.6
++        self.response_file_prefix: str | None = response_file_prefix
++
+         #: Indicates if resilient parsing is enabled.  In that case Click
+         #: will do its best to not cause any failures and default values
+         #: will be ignored. Useful for completion.
+@@ -1361,6 +1381,9 @@ class Command:
+         ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+ 
+         with ctx.scope(cleanup=False):
++            if ctx.parent is None and ctx.response_file_prefix is not None:
++                args = _expand_response_files(ctx, args)
++
+             self.parse_args(ctx, args)
+         return ctx
+ 
+@@ -2196,6 +2219,78 @@ class CommandCollection(Group):
+         return sorted(rv)
+ 
+ 
++def _expand_response_files(ctx: Context, args: cabc.Sequence[str]) -> list[str]:
++    """Replace ``<prefix><path>`` tokens with the arguments read from that
++    file. Expansion is recursive, ``<prefix><prefix>...`` escapes a literal
++    token, and nothing after a ``--`` token is expanded.
++    """
++    import shlex
++
++    prefix = t.cast(str, ctx.response_file_prefix)
++    out: list[str] = []
++    done = False
++
++    def expand(tokens: cabc.Iterable[str], base: str | None, stack: list[str]) -> None:
++        nonlocal done
++
++        for token in tokens:
++            if done:
++                out.append(token)
++                continue
++
++            if token == "--":
++                done = True
++                out.append(token)
++                continue
++
++            if token.startswith(prefix * 2):
++                out.append(token[len(prefix) :])
++                continue
++
++            if not token.startswith(prefix) or len(token) == len(prefix):
++                out.append(token)
++                continue
++
++            name = token[len(prefix) :]
++            path = name if base is None else os.path.join(base, name)
++            real = os.path.realpath(path)
++
++            if real in stack:
++                raise UsageError(
++                    _("Response file {name!r} includes itself recursively.").format(
++                        name=name
++                    ),
++                    ctx=ctx,
++                )
++
++            try:
++                with open(path, encoding="utf-8") as f:
++                    content = f.read()
++            except (OSError, UnicodeDecodeError) as e:
++                reason = getattr(e, "strerror", None) or str(e)
++                raise UsageError(
++                    _("Could not read response file {name!r}: {reason}").format(
++                        name=name, reason=reason
++                    ),
++                    ctx=ctx,
++                ) from None
++
++            try:
++                file_tokens = shlex.split(content, comments=True, posix=True)
++            except ValueError as e:
++                raise UsageError(
++                    _("Could not parse response file {name!r}: {reason}").format(
++                        name=name, reason=e
++                    ),
++                    ctx=ctx,
++                ) from None
++
++            expand(file_tokens, os.path.dirname(path), [*stack, real])
++
++    expand([make_str(a) for a in args], None, [])
++    return out
++
++
+ def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:
+     """Check if the value is iterable but not a string. Raises a type
+     error, or return an iterator over the value.

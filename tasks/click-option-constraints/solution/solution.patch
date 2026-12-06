@@ -1,0 +1,142 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..6e113a5 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1076,6 +1076,64 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        self._validate_option_constraints()
++
++    def _validate_option_constraints(self) -> None:
++        known = {param.name for param in self.params if param.name is not None}
++
++        for param in self.params:
++            for name in [
++                *getattr(param, "requires", ()),
++                *getattr(param, "conflicts_with", ()),
++            ]:
++                if name not in known:
++                    raise ValueError(
++                        f"Option {param.name!r} references unknown parameter"
++                        f" {name!r} in command {self.name!r}."
++                    )
++
++    def _check_option_constraints(self, ctx: Context) -> None:
++        """Enforce ``requires`` and ``conflicts_with`` of options once all
++        parameters have been processed.
++        """
++        by_name: dict[str, Parameter] = {}
++
++        for param in self.get_params(ctx):
++            if param.name is not None:
++                by_name.setdefault(param.name, param)
++
++        def explicit(name: str) -> bool:
++            return ctx.get_parameter_source(name) in _EXPLICIT_SOURCES
++
++        for param in self.params:
++            if not isinstance(param, Option) or param.name is None:
++                continue
++
++            if not (param.conflicts_with or param.requires):
++                continue
++
++            if not explicit(param.name):
++                continue
++
++            for name in param.conflicts_with:
++                if explicit(name):
++                    raise UsageError(
++                        _("{param} cannot be used together with {other}.").format(
++                            param=param.get_error_hint(ctx),
++                            other=by_name[name].get_error_hint(ctx),
++                        ),
++                        ctx=ctx,
++                    )
++
++            for name in param.requires:
++                if not explicit(name):
++                    raise UsageError(
++                        _("{param} requires {other}.").format(
++                            param=param.get_error_hint(ctx),
++                            other=by_name[name].get_error_hint(ctx),
++                        ),
++                        ctx=ctx,
++                    )
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1393,6 +1451,9 @@ class Command:
+                 ).format(args=" ".join(map(str, args)))
+             )
+ 
++        if not ctx.resilient_parsing:
++            self._check_option_constraints(ctx)
++
+         ctx.args = args
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+@@ -2196,6 +2257,26 @@ class CommandCollection(Group):
+         return sorted(rv)
+ 
+ 
++def _constraint_names(value: cabc.Sequence[str] | None, label: str) -> list[str]:
++    if value is None:
++        return []
++
++    if isinstance(value, str):
++        raise TypeError(f"{label!r} must be a sequence of parameter names, not a string.")
++
++    names = list(value)
++
++    if not all(isinstance(name, str) and name for name in names):
++        raise TypeError(f"{label!r} must only contain non-empty parameter names.")
++
++    return names
++
++
++_EXPLICIT_SOURCES = frozenset(
++    {ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT}
++)
++
++
+ def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:
+     """Check if the value is iterable but not a string. Raises a type
+     error, or return an iterator over the value.
+@@ -2999,6 +3080,8 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        requires: cabc.Sequence[str] | None = None,
++        conflicts_with: cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3054,6 +3137,26 @@ class Option(Parameter):
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
++        #: Names of parameters that must also be explicitly provided whenever
++        #: this option is explicitly provided.
++        #:
++        #: .. versionadded:: 8.6
++        self.requires: list[str] = _constraint_names(requires, "requires")
++        #: Names of parameters that must not be explicitly provided together
++        #: with this option.
++        #:
++        #: .. versionadded:: 8.6
++        self.conflicts_with: list[str] = _constraint_names(
++            conflicts_with, "conflicts_with"
++        )
++
++        if self.name is not None and (
++            self.name in self.requires or self.name in self.conflicts_with
++        ):
++            raise ValueError(
++                f"Option {self.name!r} cannot require or conflict with itself."
++            )
++
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+ 

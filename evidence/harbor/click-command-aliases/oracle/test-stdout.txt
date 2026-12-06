@@ -1,0 +1,16 @@
+applied agent patch (176 lines)
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+..............................                                           [100%]
+2453 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.41s
+pytest exit code: 0
+{
+  "reward": 1.0,
+  "f2p_total": 19,
+  "f2p_passed": 19,
+  "p2p_total": 2434,
+  "p2p_failed": 0,
+  "p2p_failed_examples": [],
+  "f2p_failed_examples": [],
+  "collection_errors": []
+}

@@ -1,0 +1,124 @@
+{
+  "candidates": 19,
+  "evaluated": 19,
+  "killed": 19,
+  "survived": 0,
+  "score": 1.0,
+  "mutants": [
+    {
+      "file": "src/click/core.py",
+      "mutation": "L1309: negate condition",
+      "status": "killed",
+      "seconds": 0.27
+    },
+    {
+      "file": "src/click/core.py",
+      "mutation": "L1309: boolop Or swapped",
+      "status": "killed",
+      "seconds": 0.25
+    },
+    {
+      "file": "src/click/core.py",
+      "mutation": "L1309: compare Is->IsNot",
+      "status": "killed",
+      "seconds": 0.25
+    },
+    {
+      "file": "src/click/core.py",
+      "mutation": "L1312: string constant changed",
+      "status": "killed",
+      "seconds": 0.26
+    },
+    {
+      "file": "src/click/core.py",
+      "mutation": "L1314: negate condition",
+      "status": "killed",
+      "seconds": 0.26
+    },
+    {
+      "file": "src/click/core.py",
+      "mutation": "L1314: boolop Or swapped",
+      "status": "killed",
+      "seconds": 0.25
+    },
+    {
+      "file": "src/click/core.py",
+      "mutation": "L1314: compare Is->IsNot",
+      "status": "killed",
+      "seconds": 0.33
+    },
+    {
+      "file": "src/click/core.py",
+      "mutation": "L1314: compare Eq->NotEq",
+      "status": "killed",
+      "seconds": 0.26
+    },
+    {
+      "file": "src/click/core.py",
+      "mutation": "L1314: string constant changed",
+      "status": "killed",
+      "seconds": 0.27
+    },
+    {
+      "file": "src/click/core.py",
+      "mutation": "L1317: drop statement",
+      "status": "killed",
+      "seconds": 0.27
+    },
+    {
+      "file": "src/click/core.py",
+      "mutation": "L1325: drop statement",
+      "status": "killed",
+      "seconds": 0.27
+    },
+    {
+      "file": "src/click/core.py",
+      "mutation": "L3077: negate condition",
+      "status": "killed",
+      "seconds": 0.28
+    },
+    {
+      "file": "src/click/core.py",
+      "mutation": "L3077: boolop And swapped",
+      "status": "killed",
+      "seconds": 0.32
+    },
+    {
+      "file": "src/click/core.py",
+      "mutation": "L3077: compare IsNot->Is",
+      "status": "killed",
+      "seconds": 0.3
+    },
+    {
+      "file": "src/click/core.py",
+      "mutation": "L3078: boolop Or swapped",
+      "status": "killed",
+      "seconds": 0.26
+    },
+    {
+      "file": "src/click/core.py",
+      "mutation": "L3078: drop 'not'",
+      "status": "killed",
+      "seconds": 0.29
+    },
+    {
+      "file": "src/click/core.py",
+      "mutation": "L3078: drop 'not'",
+      "status": "killed",
+      "seconds": 0.29
+    },
+    {
+      "file": "src/click/core.py",
+      "mutation": "L3080: drop raise",
+      "status": "killed",
+      "seconds": 0.27
+    },
+    {
+      "file": "src/click/core.py",
+      "mutation": "L3087: compare IsNot->Is",
+      "status": "killed",
+      "seconds": 0.29
+    }
+  ],
+  "log_tail": "[killed  ] src/click/core.py L1309: negate condition\n[killed  ] src/click/core.py L1309: boolop Or swapped\n[killed  ] src/click/core.py L1309: compare Is->IsNot\n[killed  ] src/click/core.py L1312: string constant changed\n[killed  ] src/click/core.py L1314: negate condition\n[killed  ] src/click/core.py L1314: boolop Or swapped\n[killed  ] src/click/core.py L1314: compare Is->IsNot\n[killed  ] src/click/core.py L1314: compare Eq->NotEq\n[killed  ] src/click/core.py L1314: string constant changed\n[killed  ] src/click/core.py L1317: drop statement\n[killed  ] src/click/core.py L1325: drop statement\n[killed  ] src/click/core.py L3077: negate condition\n[killed  ] src/click/core.py L3077: boolop And swapped\n[killed  ] src/click/core.py L3077: compare IsNot->Is\n[killed  ] src/click/core.py L3078: boolop Or swapped\n[killed  ] src/click/core.py L3078: drop 'not'\n[killed  ] src/click/core.py L3078: drop 'not'\n[killed  ] src/click/core.py L3080: drop raise\n[killed  ] src/click/core.py L3087: compare IsNot->Is\nmutation score 1.0 (19/19)\n"
+}

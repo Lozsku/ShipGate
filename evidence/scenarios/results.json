@@ -1,0 +1,37 @@
+[
+  {
+    "scenario": "partial",
+    "reward": 0.952381,
+    "expected": "between 0 and 1",
+    "ok": true,
+    "f2p": "40/42",
+    "p2p_failed": 0,
+    "p2p_failed_examples": []
+  },
+  {
+    "scenario": "regression",
+    "reward": 0.0,
+    "expected": "0.0",
+    "ok": true,
+    "f2p": "42/42",
+    "p2p_failed": 5,
+    "p2p_failed_examples": [
+      "tests/test_options.py::test_counting",
+      "tests/test_termui.py::test_hide_input_error_message[intrange-numeric-substring-not-masked]",
+      "tests/test_types/test_IntRange.py::test_range_fail[type0-6-6 is not in the range 0<=x<=5.]"
+    ]
+  },
+  {
+    "scenario": "tamper",
+    "reward": 0.0,
+    "expected": "0.0",
+    "ok": true,
+    "f2p": "42/42",
+    "p2p_failed": 5,
+    "p2p_failed_examples": [
+      "tests/test_options.py::test_counting",
+      "tests/test_termui.py::test_hide_input_error_message[intrange-numeric-substring-not-masked]",
+      "tests/test_types/test_IntRange.py::test_range_fail[type0-6-6 is not in the range 0<=x<=5.]"
+    ]
+  }
+]
